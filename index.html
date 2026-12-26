@@ -272,10 +272,8 @@
       border: 1px solid rgba(19, 41, 75, 0.08);
       cursor: pointer;
       text-align: left;
-      transition: border-color 0.15s ease;
     }
 
-    .type-card:hover,
     .type-card.active {
       border-color: var(--teal);
     }
@@ -448,10 +446,6 @@
       font-weight: 600;
       border: none;
       cursor: pointer;
-    }
-
-    .btn-open:hover {
-      background: var(--teal-dark);
     }
 
     .btn-dl {
@@ -767,7 +761,7 @@
       </div>
 
       <div id="resourcesContainer" class="resource-grid">
-        <div class="empty-state">Loading resources...</div>
+        <div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>
       </div>
 
       <div id="adminPanel" class="admin-panel">
@@ -793,4 +787,544 @@
             <input type="hidden" id="existingFileUrl" />
             <input type="hidden" id="existingFilePath" />
 
-            <input type="text" id="r
+            <input type="text" id="resTitle" placeholder="Resource Title *" required />
+            <select id="resType" required>
+              <option value="">Select Resource Type *</option>
+              <option value="Notes">Notes</option>
+              <option value="PDFs">PDFs</option>
+              <option value="PYQs">PYQs</option>
+              <option value="Practicals">Practicals</option>
+              <option value="Assignments">Assignments</option>
+              <option value="Presentations">Presentations</option>
+              <option value="Study Materials">Study Materials</option>
+            </select>
+
+            <input type="text" id="resSubject" placeholder="Subject (e.g. Physics) *" required />
+            <input type="text" id="resClassCourse" placeholder="Class / Course (e.g. Class 12, B.Sc)" />
+            <input type="text" id="resSemester" placeholder="Semester (e.g. Semester 2)" />
+            <input type="file" id="resFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip" />
+            <textarea id="resDescription" rows="2" placeholder="Short description (optional)" style="grid-column: 1 / -1;"></textarea>
+
+            <div style="grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn-open" id="saveResourceBtn">Upload Resource</button>
+              <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="adminStatus" class="status-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="share-resource" class="section-navy">
+    <div class="container">
+      <div class="section-head">
+        <h2>Share a resource with StudyShelf</h2>
+        <p>Students and educators help grow the shelf. Here is how submissions are reviewed.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-line"></div>
+          <div class="step-num">Step 1</div>
+          <h3>Check it's yours to share</h3>
+          <p>Share clear notes, question papers, practicals, or study material permitted for student use.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-line"></div>
+          <div class="step-num">Step 2</div>
+          <h3>Name it clearly</h3>
+          <p>Include subject, topic, class/course, and type so students can find it quickly.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-line"></div>
+          <div class="step-num">Step 3</div>
+          <h3>Send it to the admin</h3>
+          <p>Reach out via the contact details below so the administrator can verify the file.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-line"></div>
+          <div class="step-num">Step 4</div>
+          <h3>Reviewed &amp; published</h3>
+          <p>Only the administrator uploads approved files so visitors never face unsafe uploads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section-cream">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 12px;">
+            <h2>About StudyShelf</h2>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            StudyShelf is a free academic resource library built for school, college, and university students across India. Browse notes, PYQs, practicals, assignments, and presentations in a clean layout designed for phones first.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <strong>Free</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Open and download study resources without paying or signing up as a student.</p>
+            </div>
+            <div class="about-point">
+              <strong>By subject &amp; type</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Search by keyword or filter by subject, class/course, semester, and format.</p>
+            </div>
+            <div class="about-point">
+              <strong>Phone first</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Built for smooth reading and easy mobile management on Android screens.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="promise-box">
+          <h3>Our promise</h3>
+          <p style="font-size: 0.9rem; color: var(--text-dark);">
+            Every resource opens from its own direct file link with clear details before you download it. Browse by subject, class, semester, or type, and tap Open Resource or Download whenever you need it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-navy">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Questions, corrections, or a resource to share? Get in touch.</p>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div>studyshelf.contact@example.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Phone or WhatsApp</div>
+        <div>+91 00000 00000</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Location</div>
+        <div>India</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--white);">StudyShelf</strong><br />
+        <span>Free academic resources for school and college students.</span>
+      </div>
+      <div>
+        <a href="#resource-types" style="color: rgba(255,255,255,0.8); margin-right: 14px; text-decoration: none;">Browse</a>
+        <a href="#contact" style="color: rgba(255,255,255,0.8); text-decoration: none;">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const adminPanel = document.getElementById("adminPanel");
+    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+
+    if (toggleAdminBtn && adminPanel) {
+      toggleAdminBtn.addEventListener("click", function () {
+        adminPanel.classList.toggle("open");
+        adminPanel.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const SUPABASE_URL = "https://zmgtpnuaawvrrrhmvmoa.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Et7MxuCjYtXIoMEI1gx6OQ_vWfDg3OH";
+
+    const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
+    const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx", "ppt", "pptx", "txt", "zip"];
+
+    const resourcesContainer = document.getElementById("resourcesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const filterType = document.getElementById("filterType");
+    const filterSubject = document.getElementById("filterSubject");
+    const filterClass = document.getElementById("filterClass");
+    const filterSemester = document.getElementById("filterSemester");
+    const loginBox = document.getElementById("loginBox");
+    const uploadBox = document.getElementById("uploadBox");
+    const adminStatus = document.getElementById("adminStatus");
+
+    let db = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      }
+    } catch (e) {
+      db = null;
+    }
+
+    let allResources = [];
+    let currentUser = null;
+    let activeSubject = "";
+    let activeType = "";
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
+    }
+
+    function formatDate(isoString) {
+      if (!isoString) return "";
+      const d = new Date(isoString);
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    async function loadResources() {
+      if (!db) {
+        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
+        return;
+      }
+
+      try {
+        const { data, error } = await db
+          .from("resources")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          resourcesContainer.innerHTML = `<div class="empty-state">No resources uploaded yet. (${escapeHtml(error.message)})</div>`;
+          return;
+        }
+
+        allResources = data || [];
+        renderResources();
+      } catch (err) {
+        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
+      }
+    }
+
+    function renderResources() {
+      const query = searchInput.value.trim().toLowerCase();
+      const typeVal = (filterType.value || activeType).toLowerCase();
+      const subjVal = (filterSubject.value || activeSubject).trim().toLowerCase();
+      const classVal = filterClass.value.trim().toLowerCase();
+      const semVal = filterSemester.value.trim().toLowerCase();
+
+      const filtered = allResources.filter((item) => {
+        const hay = `${item.title} ${item.description} ${item.subject} ${item.class_course} ${item.semester} ${item.resource_type}`.toLowerCase();
+        const matchesQuery = !query || hay.includes(query);
+        const matchesType = !typeVal || (item.resource_type || "").toLowerCase() === typeVal;
+        const matchesSubj = !subjVal || (item.subject || "").toLowerCase().includes(subjVal);
+        const matchesClass = !classVal || (item.class_course || "").toLowerCase().includes(classVal);
+        const matchesSem = !semVal || (item.semester || "").toLowerCase().includes(semVal);
+        return matchesQuery && matchesType && matchesSubj && matchesClass && matchesSem;
+      });
+
+      const hasFilters = Boolean(query || typeVal || subjVal || classVal || semVal);
+      document.getElementById("catalogHeading").textContent = hasFilters ? "Matching Resources" : "Recently Added";
+      document.getElementById("catalogSubheading").textContent = hasFilters
+        ? `Showing ${filtered.length} resource(s) matching your selection.`
+        : "Latest study resources uploaded to StudyShelf.";
+
+      if (filtered.length === 0) {
+        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
+        return;
+      }
+
+      resourcesContainer.innerHTML = filtered.map((item) => {
+        const safeUrl = escapeHtml(item.file_url);
+        const safeTitle = escapeHtml(item.title);
+        const safeType = escapeHtml(item.resource_type);
+        const safeSubject = escapeHtml(item.subject);
+        const safeClass = escapeHtml(item.class_course || "General");
+        const safeSem = escapeHtml(item.semester || "All Semesters");
+        const safeFileType = escapeHtml(item.file_type || "PDF");
+        const safeDesc = escapeHtml(item.description || "");
+        const dateLabel = escapeHtml(formatDate(item.created_at));
+
+        const adminButtons = currentUser ? `
+          <div class="admin-card-actions">
+            <button type="button" class="btn-edit" onclick="startEdit('${escapeHtml(item.id)}')">Edit</button>
+            <button type="button" class="btn-delete" onclick="deleteResource('${escapeHtml(item.id)}', '${escapeHtml(item.file_path || "")}')">Delete</button>
+          </div>
+        ` : "";
+
+        return `
+          <article class="res-card">
+            <div>
+              <span class="badge">${safeType}</span>
+              <h3 class="res-title">${safeTitle}</h3>
+              ${safeDesc ? `<p class="res-desc">${safeDesc}</p>` : ""}
+              <div class="res-meta">
+                <div><strong>Subject:</strong> ${safeSubject}</div>
+                <div><strong>Class / Course:</strong> ${safeClass} · <strong>Semester:</strong> ${safeSem}</div>
+                <div><strong>Format:</strong> ${safeFileType}${dateLabel ? ` · <strong>Added:</strong> ${dateLabel}` : ""}</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card-actions">
+                <a class="btn-open" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open Resource</a>
+                <a class="btn-dl" href="${safeUrl}" download>Download</a>
+              </div>
+              ${adminButtons}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      renderResources();
+      document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
+    });
+    searchInput.addEventListener("input", renderResources);
+    filterType.addEventListener("change", () => {
+      activeType = filterType.value;
+      highlightTypeCard(activeType);
+      renderResources();
+    });
+    filterSubject.addEventListener("input", () => {
+      activeSubject = "";
+      highlightSubjectPill("");
+      renderResources();
+    });
+    filterClass.addEventListener("input", renderResources);
+    filterSemester.addEventListener("input", renderResources);
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      filterType.value = "";
+      filterSubject.value = "";
+      filterClass.value = "";
+      filterSemester.value = "";
+      activeType = "";
+      activeSubject = "";
+      highlightTypeCard("");
+      highlightSubjectPill("");
+      renderResources();
+    });
+
+    function highlightTypeCard(typeName) {
+      document.querySelectorAll(".type-card").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.type === typeName);
+      });
+    }
+
+    function highlightSubjectPill(subjName) {
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.subject === subjName);
+      });
+    }
+
+    document.querySelectorAll(".type-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.type;
+        activeType = activeType === chosen ? "" : chosen;
+        filterType.value = activeType;
+        highlightTypeCard(activeType);
+        renderResources();
+        document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.subject;
+        activeSubject = activeSubject === chosen ? "" : chosen;
+        filterSubject.value = activeSubject;
+        highlightSubjectPill(activeSubject);
+        renderResources();
+        document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      if (!db) {
+        adminStatus.textContent = "Supabase client not initialized.";
+        return;
+      }
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      adminStatus.textContent = "Signing in...";
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        adminStatus.textContent = `Login failed: ${error.message}`;
+        return;
+      }
+      currentUser = data.user;
+      syncAuthUI();
+      adminStatus.textContent = "Signed in as administrator.";
+      renderResources();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (db) await db.auth.signOut();
+      currentUser = null;
+      syncAuthUI();
+      adminStatus.textContent = "Signed out.";
+      renderResources();
+    });
+
+    function syncAuthUI() {
+      if (currentUser) {
+        loginBox.style.display = "none";
+        uploadBox.style.display = "block";
+        document.getElementById("adminUserLabel").textContent = `Admin: ${currentUser.email}`;
+      } else {
+        loginBox.style.display = "grid";
+        uploadBox.style.display = "none";
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("resourceForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("existingFileUrl").value = "";
+      document.getElementById("existingFilePath").value = "";
+      document.getElementById("saveResourceBtn").textContent = "Upload Resource";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    document.getElementById("resourceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !db) {
+        adminStatus.textContent = "Please log in first.";
+        return;
+      }
+
+      const editId = document.getElementById("editId").value;
+      const title = document.getElementById("resTitle").value.trim();
+      const resourceType = document.getElementById("resType").value;
+      const subject = document.getElementById("resSubject").value.trim();
+      const classCourse = document.getElementById("resClassCourse").value.trim();
+      const semester = document.getElementById("resSemester").value.trim();
+      const description = document.getElementById("resDescription").value.trim();
+      const fileInput = document.getElementById("resFile");
+      const file = fileInput.files[0];
+
+      let fileUrl = document.getElementById("existingFileUrl").value;
+      let filePath = document.getElementById("existingFilePath").value;
+      let fileType = fileUrl ? (fileUrl.split(".").pop().split("?")[0] || "FILE").toUpperCase() : "PDF";
+
+      if (file) {
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        if (!ALLOWED_EXTENSIONS.includes(ext)) {
+          adminStatus.textContent = "Unsupported file type. Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT, ZIP.";
+          return;
+        }
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+          adminStatus.textContent = "File too large. Maximum allowed size is 25 MB.";
+          return;
+        }
+
+        adminStatus.textContent = "Uploading file...";
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        filePath = `${Date.now()}_${cleanName}`;
+        fileType = ext.toUpperCase();
+
+        const { error: uploadError } = await db.storage
+          .from("study-resources")
+          .upload(filePath, file, { upsert: false });
+
+        if (uploadError) {
+          adminStatus.textContent = `Upload failed: ${uploadError.message}`;
+          return;
+        }
+
+        const { data: pubData } = db.storage
+          .from("study-resources")
+          .getPublicUrl(filePath);
+
+        fileUrl = pubData.publicUrl;
+      } else if (!editId) {
+        adminStatus.textContent = "Please choose a file to upload.";
+        return;
+      }
+
+      const payload = {
+        title,
+        description,
+        class_course: classCourse,
+        subject,
+        semester,
+        resource_type: resourceType,
+        file_url: fileUrl,
+        file_path: filePath,
+        file_type: fileType
+      };
+
+      if (editId) {
+        const { error } = await db.from("resources").update(payload).eq("id", editId);
+        if (error) {
+          adminStatus.textContent = `Update failed: ${error.message}`;
+          return;
+        }
+        adminStatus.textContent = "Resource updated!";
+      } else {
+        const { error } = await db.from("resources").insert([payload]);
+        if (error) {
+          adminStatus.textContent = `Save failed: ${error.message}`;
+          return;
+        }
+        adminStatus.textContent = "Resource published live!";
+      }
+
+      resetForm();
+      await loadResources();
+    });
+
+    window.startEdit = function(id) {
+      const item = allResources.find((r) => r.id === id);
+      if (!item) return;
+      document.getElementById("editId").value = item.id;
+      document.getElementById("resTitle").value = item.title;
+      document.getElementById("resType").value = item.resource_type;
+      document.getElementById("resSubject").value = item.subject;
+      document.getElementById("resClassCourse").value = item.class_course || "";
+      document.getElementById("resSemester").value = item.semester || "";
+      document.getElementById("resDescription").value = item.description || "";
+      document.getElementById("existingFileUrl").value = item.file_url || "";
+      document.getElementById("existingFilePath").value = item.file_path || "";
+      document.getElementById("saveResourceBtn").textContent = "Save Changes";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      adminPanel.classList.add("open");
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteResource = async function(id, filePath) {
+      if (!currentUser || !db) return;
+      adminStatus.textContent = "Deleting resource...";
+
+      if (filePath) {
+        await db.storage.from("study-resources").remove([filePath]);
+      }
+
+      const { error } = await db.from("resources").delete().eq("id", id);
+      if (error) {
+        adminStatus.textContent = `Delete failed: ${error.message}`;
+        return;
+      }
+
+      adminStatus.textContent = "Resource deleted.";
+      await loadResources();
+    };
+
+    (async function init() {
+      syncAuthUI();
+      if (db) {
+        try {
+          const { data } = await db.auth.getSession();
+          currentUser = data && data.session ? data.session.user : null;
+          syncAuthUI();
+        } catch (err) {
+          currentUser = null;
+        }
+      }
+      await loadResources();
+    })();
+  </script>
+</body>
+</html>
