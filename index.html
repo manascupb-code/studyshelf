@@ -36,7 +36,6 @@
       line-height: 1.5;
     }
 
-    /* Header & Navigation */
     header {
       background: var(--navy);
       color: var(--white);
@@ -62,7 +61,6 @@
       font-weight: 700;
       color: var(--white);
       text-decoration: none;
-      letter-spacing: 0.2px;
     }
 
     .nav-links {
@@ -89,7 +87,6 @@
       color: #8BE0D6;
     }
 
-    /* Hero Section */
     .hero {
       background: var(--navy);
       color: var(--white);
@@ -211,7 +208,6 @@
       margin-bottom: 8px;
     }
 
-    /* Sections */
     .section-cream {
       background: var(--cream);
       padding: 40px 18px;
@@ -251,7 +247,6 @@
       color: rgba(255, 255, 255, 0.82);
     }
 
-    /* Resource Type Grid */
     .type-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -304,7 +299,6 @@
       color: var(--text-muted);
     }
 
-    /* Subject Pills */
     .subject-pills {
       display: flex;
       flex-wrap: wrap;
@@ -334,7 +328,6 @@
       color: var(--text-muted);
     }
 
-    /* Extra Filters Row */
     .filter-bar {
       background: var(--white);
       padding: 14px;
@@ -378,7 +371,6 @@
       cursor: pointer;
     }
 
-    /* Resource Cards */
     .resource-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -502,7 +494,6 @@
       cursor: pointer;
     }
 
-    /* 4-Step Share Section */
     .steps-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -538,7 +529,6 @@
       color: rgba(255, 255, 255, 0.82);
     }
 
-    /* About Section */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -575,7 +565,6 @@
       margin-bottom: 8px;
     }
 
-    /* Admin Panel */
     .admin-panel {
       background: var(--white);
       border: 2px solid var(--navy);
@@ -608,7 +597,6 @@
       font-weight: 600;
     }
 
-    /* Contact & Footer */
     .contact-item {
       margin-bottom: 14px;
     }
@@ -782,7 +770,6 @@
         <div class="empty-state">Loading resources...</div>
       </div>
 
-      <!-- Admin Panel -->
       <div id="adminPanel" class="admin-panel">
         <h3 style="color: var(--navy);">Administrator Panel</h3>
         <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
@@ -798,4 +785,12 @@
         <div id="uploadBox" style="display: none; margin-top: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
             <strong id="adminUserLabel" style="color: var(--teal-dark); font-size: 0.9rem;">Logged in</strong>
-            <button type=
+            <button type="button" class="btn-secondary" id="logoutBtn">Log Out</button>
+          </div>
+
+          <form id="resourceForm" class="admin-grid">
+            <input type="hidden" id="editId" />
+            <input type="hidden" id="existingFileUrl" />
+            <input type="hidden" id="existingFilePath" />
+
+            <input type="text" id="resT
