@@ -678,37 +678,48 @@
       </div>
 
       <div class="type-grid" id="typeCards">
-        <button type="button" class="type-card" data-type="Notes">
-          <div class="accent-bar"></div>
-          <h3>Notes</h3>
-          <p>Clear chapter notes written for quick revision and concept clarity.</p>
-        </button>
-        <button type="button" class="type-card" data-type="PDFs">
-          <div class="accent-bar"></div>
-          <h3>PDFs</h3>
-          <p>Printable study guides, handouts and reference sheets.</p>
-        </button>
-        <button type="button" class="type-card" data-type="PYQs">
-          <div class="accent-bar"></div>
-          <h3>PYQs</h3>
-          <p>Previous year question papers to practise under exam conditions.</p>
-        </button>
-        <button type="button" class="type-card" data-type="Practicals">
-          <div class="accent-bar"></div>
-          <h3>Practicals</h3>
-          <p>Lab practical records, observation tables and viva points.</p>
-        </button>
-        <button type="button" class="type-card" data-type="Assignments">
-          <div class="accent-bar"></div>
-          <h3>Assignments</h3>
-          <p>Completed assignment samples and model answers for reference.</p>
-        </button>
-        <button type="button" class="type-card" data-type="Presentations">
-          <div class="accent-bar"></div>
-          <h3>Presentations</h3>
-          <p>Slide decks for seminars, projects and class presentations.</p>
-        </button>
-      </div>
+  <button type="button" class="type-card" data-type="Notes">
+    <div class="accent-bar"></div>
+    <h3>Notes</h3>
+    <p>Clear chapter notes written for quick revision and concept clarity.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="PYQs">
+    <div class="accent-bar"></div>
+    <h3>PYQs</h3>
+    <p>Previous year question papers to practise under exam conditions.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="Practicals">
+    <div class="accent-bar"></div>
+    <h3>Practicals</h3>
+    <p>Lab practical records, observation tables and viva points.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="Assignment">
+    <div class="accent-bar"></div>
+    <h3>Assignment</h3>
+    <p>Completed assignment samples and model answers for reference.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="Term Paper/Presentation">
+    <div class="accent-bar"></div>
+    <h3>Term Paper/Presentation</h3>
+    <p>Slide decks for seminars, projects and class presentations.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="Syllabus">
+    <div class="accent-bar"></div>
+    <h3>Syllabus</h3>
+    <p>Course syllabi and academic curriculum resources.</p>
+  </button>
+
+  <button type="button" class="type-card" data-type="Books">
+    <div class="accent-bar"></div>
+    <h3>Books</h3>
+    <p>Useful academic books and reference materials for learning.</p>
+  </button>
+</div>
     </div>
   </section>
 
@@ -720,19 +731,20 @@
       </div>
 
       <div class="subject-pills" id="subjectPills">
-        <button type="button" class="pill-btn" data-subject="Mathematics">Mathematics</button>
-        <button type="button" class="pill-btn" data-subject="Physics">Physics</button>
-        <button type="button" class="pill-btn" data-subject="Chemistry">Chemistry</button>
-        <button type="button" class="pill-btn" data-subject="Biology">Biology</button>
-        <button type="button" class="pill-btn" data-subject="Computer Science">Computer Science</button>
-        <button type="button" class="pill-btn" data-subject="Economics">Economics</button>
-        <button type="button" class="pill-btn" data-subject="Accountancy">Accountancy</button>
-        <button type="button" class="pill-btn" data-subject="English">English</button>
-        <button type="button" class="pill-btn" data-subject="Study Materials">Study Materials</button>
-      </div>
+  <button type="button" class="pill-btn" data-subject="Botany">Botany</button>
+  <button type="button" class="pill-btn" data-subject="Zoology">Zoology</button>
+  <button type="button" class="pill-btn" data-subject="Biochemistry">Biochemistry</button>
+  <button type="button" class="pill-btn" data-subject="Microbiology">Microbiology</button>
+  <button type="button" class="pill-btn" data-subject="Physics">Physics</button>
+  <button type="button" class="pill-btn" data-subject="Chemistry">Chemistry</button>
+  <button type="button" class="pill-btn" data-subject="Math">Math</button>
+  <button type="button" class="pill-btn" data-subject="Computational Science">Computational Science</button>
+  <button type="button" class="pill-btn" data-subject="English">English</button>
+</div>
 
-      <p class="sub-helper">Class 11 · Class 12 · B.Com · B.Sc · BA · BCA · Semester 1 to Semester 6</p>
-    </div>
+      <p class="sub-helper">
+  BS-MS in Biological Sciences · BTech-MTech in AI &amp; ML · BTech CST · BSc BEd · BA BEd · B.Pharma · BS-MS in Physical Sciences
+</p>
   </section>
 
   <section id="recently-added" class="section-cream">
@@ -744,18 +756,27 @@
 
       <div class="filter-bar">
         <select id="filterType" aria-label="Filter by resource type">
-          <option value="">All Resource Types</option>
-          <option value="Notes">Notes</option>
-          <option value="PDFs">PDFs</option>
-          <option value="PYQs">PYQs</option>
-          <option value="Practicals">Practicals</option>
-          <option value="Assignments">Assignments</option>
-          <option value="Presentations">Presentations</option>
-          <option value="Study Materials">Study Materials</option>
-        </select>
+  <option value="">All Resource Types</option>
+  <option value="Notes">Notes</option>
+  <option value="PYQs">PYQs</option>
+  <option value="Practicals">Practicals</option>
+  <option value="Assignment">Assignment</option>
+  <option value="Term Paper/Presentation">Term Paper/Presentation</option>
+  <option value="Syllabus">Syllabus</option>
+  <option value="Books">Books</option>
+</select>
 
         <input type="text" id="filterSubject" placeholder="Subject (e.g. Physics)" aria-label="Filter by subject" />
-        <input type="text" id="filterClass" placeholder="Class / Course (e.g. Class 12, B.Sc)" aria-label="Filter by class or course" />
+        <select id="filterClass" aria-label="Filter by class or course">
+  <option value="">All Courses</option>
+  <option value="BS-MS in Biological Sciences">BS-MS in Biological Sciences</option>
+  <option value="BTech-MTech in AI & ML">BTech-MTech in AI & ML</option>
+  <option value="BTech CST">BTech CST</option>
+  <option value="BSc BEd">BSc BEd</option>
+  <option value="BA BEd">BA BEd</option>
+  <option value="B.Pharma">B.Pharma</option>
+  <option value="BS-MS in Physical Sciences">BS-MS in Physical Sciences</option>
+        </select>
         <input type="text" id="filterSemester" placeholder="Semester (e.g. Sem 1)" aria-label="Filter by semester" />
         <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset</button>
       </div>
@@ -789,18 +810,38 @@
 
             <input type="text" id="resTitle" placeholder="Resource Title *" required />
             <select id="resType" required>
-              <option value="">Select Resource Type *</option>
-              <option value="Notes">Notes</option>
-              <option value="PDFs">PDFs</option>
-              <option value="PYQs">PYQs</option>
-              <option value="Practicals">Practicals</option>
-              <option value="Assignments">Assignments</option>
-              <option value="Presentations">Presentations</option>
-              <option value="Study Materials">Study Materials</option>
-            </select>
+  <option value="">Select Resource Type *</option>
+  <option value="Notes">Notes</option>
+  <option value="PYQs">PYQs</option>
+  <option value="Practicals">Practicals</option>
+  <option value="Assignment">Assignment</option>
+  <option value="Term Paper/Presentation">Term Paper/Presentation</option>
+  <option value="Syllabus">Syllabus</option>
+  <option value="Books">Books</option>
+</select>
 
-            <input type="text" id="resSubject" placeholder="Subject (e.g. Physics) *" required />
-            <input type="text" id="resClassCourse" placeholder="Class / Course (e.g. Class 12, B.Sc)" />
+            <select id="resSubject" required>
+  <option value="">Select Subject *</option>
+  <option value="Botany">Botany</option>
+  <option value="Zoology">Zoology</option>
+  <option value="Biochemistry">Biochemistry</option>
+  <option value="Microbiology">Microbiology</option>
+  <option value="Physics">Physics</option>
+  <option value="Chemistry">Chemistry</option>
+  <option value="Math">Math</option>
+  <option value="Computational Science">Computational Science</option>
+  <option value="English">English</option>
+</select>
+            <select id="resClassCourse" required>
+  <option value="">Select Class / Course *</option>
+  <option value="BS-MS in Biological Sciences">BS-MS in Biological Sciences</option>
+  <option value="BTech-MTech in AI & ML">BTech-MTech in AI & ML</option>
+  <option value="BTech CST">BTech CST</option>
+  <option value="BSc BEd">BSc BEd</option>
+  <option value="BA BEd">BA BEd</option>
+  <option value="B.Pharma">B.Pharma</option>
+  <option value="BS-MS in Physical Sciences">BS-MS in Physical Sciences</option>
+</select>
             <input type="text" id="resSemester" placeholder="Semester (e.g. Semester 2)" />
             <input type="file" id="resFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip" />
             <textarea id="resDescription" rows="2" placeholder="Short description (optional)" style="grid-column: 1 / -1;"></textarea>
@@ -899,12 +940,31 @@
 
       <div class="contact-item">
         <div class="contact-label">Email</div>
-        <div>studyshelf.contact@example.com</div>
+        <div>manas.cupb@gmail.com</div>
       </div>
       <div class="contact-item">
-        <div class="contact-label">Phone or WhatsApp</div>
-        <div>+91 00000 00000</div>
-      </div>
+  <div class="contact-label">Instagram</div>
+  <div>
+    <a href="https://www.instagram.com/areemauryaji?evlk=MWV1OWl1YXI0MDB4bw=="
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color: inherit; text-decoration: none;">
+      @areemauryaji 
+    </a>
+  </div>
+</div>
+
+<div class="contact-item">
+  <div class="contact-label">LinkedIn</div>
+  <div>
+    <a href="https://www.linkedin.com/in/manas-maurya-391939382"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color: inherit; text-decoration: none;">
+      View LinkedIn Profile
+    </a>
+  </div>
+</div>
       <div class="contact-item">
         <div class="contact-label">Location</div>
         <div>India</div>
