@@ -1536,7 +1536,11 @@
       }
 
       document.getElementById("studentLogin").style.display = "none";
-      alert("Login successful!");
+      document.getElementById("studentPortal").style.display = "block";
+document.getElementById("studentPortal").style.visibility = "visible";
+document.getElementById("studentPortal").style.opacity = "1";
+document.getElementById("studentLogin").style.display = "none";
+window.scrollTo(0, 0);
       document.getElementById("studentPortal").style.display = "block";
     });
   </script>
