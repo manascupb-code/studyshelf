@@ -1535,6 +1535,49 @@
     })();
         // Student Login
     document.getElementById("studentContinueBtn").addEventListener("click", function () {
+      // Semester Selection
+function selectSemester(sem) {
+  const semesterContent = document.getElementById("semesterContent");
+
+  const semesterSubjects = {
+    1: [
+      "Plant Systematics-1",
+      "Introduction to Microbiology",
+      "Fundamentals of Biomolecules and Bioenergetics",
+      "English Communication-1",
+      "Introduction to Computer Applications"
+    ],
+    2: [
+      "Plant Systematics-2",
+      "Diversity of Non-Chordates",
+      "Evolutionary and Developmental Biology",
+      "English Communication-2",
+      "Vedic Mathematics and Data Science"
+    ],
+    3: [
+      "Plant Anatomy and Embryology",
+      "Ecology and Biodiversity",
+      "Diversity of Chordates",
+      "Hindi Vyakaran",
+      "Stress Management"
+    ],
+    4: [
+      "Comparative Anatomy of Vertebrates",
+      "Animal Physiology",
+      "Biostatistics",
+      "Zoology Lab-4",
+      "Zoology Lab-5"
+    ]
+  };
+
+  const subjects = semesterSubjects[sem];
+
+  semesterContent.innerHTML =
+    "<h3 style='color:#13294B;'>Semester " + sem + " Subjects</h3>" +
+    "<ul>" +
+    subjects.map(subject => "<li style='padding:7px 0;'>" + subject + "</li>").join("") +
+    "</ul>";
+}
       const name = document.getElementById("studentName").value.trim();
       const regNo = document.getElementById("studentRegNo").value.trim();
       const message = document.getElementById("studentLoginMessage");
