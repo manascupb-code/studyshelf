@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyShelf - Academic Resource Repository</title>
+  <title>StudyShelf — Academic Resource Repository</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -36,6 +36,118 @@
       line-height: 1.5;
     }
 
+    /* Student Login Screen */
+    .student-gate {
+      min-height: 100vh;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .student-gate-card {
+      background: var(--white);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 14px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .student-gate-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .student-gate-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--white);
+    }
+
+    .form-group input[readonly] {
+      background: #F1F5F9;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .gate-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .gate-error {
+      color: #B91C1C;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Student Identity Bar */
+    .student-bar {
+      background: #0D1E38;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 6px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .student-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .switch-student-btn {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    /* Existing Site Styles */
     header {
       background: var(--navy);
       color: var(--white);
@@ -276,6 +388,7 @@
 
     .type-card.active {
       border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(30, 126, 116, 0.18);
     }
 
     .accent-bar {
@@ -297,7 +410,7 @@
       color: var(--text-muted);
     }
 
-    .subject-pills {
+    .sem-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -308,10 +421,10 @@
       background: var(--white);
       color: var(--text-dark);
       border: 1px solid rgba(19, 41, 75, 0.14);
-      padding: 8px 16px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -319,6 +432,15 @@
       background: var(--teal);
       color: var(--white);
       border-color: var(--teal);
+    }
+
+    .sem-courses-box {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .sem-courses-box.visible {
+      display: block;
     }
 
     .sub-helper {
@@ -339,7 +461,7 @@
 
     @media (min-width: 700px) {
       .filter-bar {
-        grid-template-columns: repeat(4, 1fr) auto;
+        grid-template-columns: repeat(3, 1fr) auto;
       }
     }
 
@@ -407,6 +529,12 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+      margin-right: 4px;
+    }
+
+    .badge-cat {
+      background: #EFF6FF;
+      color: #1D4ED8;
     }
 
     .res-title {
@@ -448,15 +576,13 @@
       cursor: pointer;
     }
 
-    .btn-dl {
-      background: #E8F3F1;
-      color: var(--teal-dark);
-      text-decoration: none;
-      padding: 9px 12px;
-      border-radius: 7px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid #B7DDD7;
+    .btn-open:hover {
+      background: var(--teal-dark);
+    }
+
+    .view-more-wrap {
+      text-align: center;
+      margin-top: 22px;
     }
 
     .admin-card-actions {
@@ -585,6 +711,45 @@
       }
     }
 
+    .admin-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .admin-section-divider {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .records-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 580px;
+    }
+
+    .records-table th,
+    .records-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .records-table th {
+      background: #F1F5F9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
     .status-msg {
       margin-top: 10px;
       font-size: 0.88rem;
@@ -626,985 +791,110 @@
       color: var(--text-muted);
       border: 1px solid var(--border);
     }
- 
-    /* Student Login */
-    .student-login {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 18px;
-      background: var(--cream);
-    }
 
-    .student-login-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--white);
-      padding: 28px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 28px rgba(19, 41, 75, 0.08);
+    .hidden {
+      display: none !important;
     }
-
-    .student-login-card h2 {
-      color: var(--navy);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .student-login-card .login-subtitle {
-      color: var(--text-muted);
-      text-align: center;
-      font-size: 0.88rem;
-      margin-bottom: 22px;
-    }
-
-    .student-login-card label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin: 13px 0 6px;
-      color: var(--text-dark);
-    }
-
-    .student-login-card input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      outline: none;
-      background: var(--white);
-    }
-
-    .student-login-card input:focus {
-      border-color: var(--teal);
-    }
-
-    .student-login-card .fixed-field {
-      background: #F1F5F9;
-      color: var(--text-muted);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      border: 1px solid var(--border);
-    }
-
-    .student-login-card button {
-      width: 100%;
-      margin-top: 20px;
-      padding: 12px;
-      background: var(--teal);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .student-login-card button:hover {
-      background: var(--teal-dark);
-    }
-
-    #studentPortal {
-      display: none;
-    }
- </style>
+  </style>
 </head>
 <body>
 
-  <section id="studentLogin" class="student-login">
-    <div class="student-login-card">
+  <!-- 1. STUDENT LOGIN SCREEN -->
+  <div id="studentGate" class="student-gate">
+    <div class="student-gate-card">
+      <div class="student-gate-brand">StudyShelf</div>
+      <p class="student-gate-sub">Enter your details to continue to the study resource repository.</p>
 
-      <h2>StudyShelf</h2>
-      <p class="login-subtitle">Student Academic Portal</p>
+      <form id="studentLoginForm">
+        <div class="form-group">
+          <label for="stuUniversity">University</label>
+          <input type="text" id="stuUniversity" value="Central University of Punjab" readonly />
+        </div>
+        <div class="form-group">
+          <label for="stuProgramme">Programme</label>
+          <input type="text" id="stuProgramme" value="BS-MS in Biological Sciences" readonly />
+        </div>
+        <div class="form-group">
+          <label for="stuName">Student Name *</label>
+          <input type="text" id="stuName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="stuRegNo">University Registration Number *</label>
+          <input type="text" id="stuRegNo" placeholder="e.g. 25BSMSBT05" required />
+        </div>
 
-      <label>University</label>
-      <div class="fixed-field">
-        Central University of Punjab
+        <button type="submit" class="btn-open" style="width: 100%; padding: 11px;">Continue to StudyShelf</button>
+        <div id="gateError" class="gate-error"></div>
+      </form>
+
+      <div class="gate-note">
+        Note: This is basic self-reported student identification and not verified university authentication.
       </div>
-
-      <label>Programme</label>
-      <div class="fixed-field">
-        BS-MS in Biological Sciences
-      </div>
-
-      <label for="studentName">Student Name</label>
-      <input
-        type="text"
-        id="studentName"
-        placeholder="Enter your full name"
-        required
-      />
-
-      <label for="studentRegNo">University Registration Number</label>
-      <input
-        type="text"
-        id="studentRegNo"
-        placeholder="e.g. 25BSMSBT05"
-        required
-        maxlength="10"
-        style="text-transform: uppercase;"
-      />
-
-      <button type="button" id="studentContinueBtn">
-        Continue to Dashboard
-      </button>
-
-      <p id="studentLoginMessage"
-         style="color:#B42318; font-size:0.82rem; margin-top:10px;">
-      </p>
-
     </div>
-  </section>
-
-  <div id="studentPortal">
-
-  <header>
-    <div class="nav-wrap">
-      <a href="#home" class="brand">StudyShelf</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#resource-types">Resource Types</a>
-        <a href="#subjects">Subjects</a>
-        <a href="#recently-added">Recently Added</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <button type="button" id="toggleAdminBtn">Admin</button>
-      </nav>
-    </div>
-  </header>
-<div style="background:#D8EBE5; padding:12px 18px; text-align:center; color:#13294B; font-size:14px;">
-  <strong id="studentWelcome">Welcome, Student!</strong>
-  <span id="studentWelcomeReg"></span>
-</div>
-    <section id="semesterDashboard" style="padding:25px 18px; text-align:center; background:#FBF4E9;">
-  <h2 style="color:#13294B; margin-bottom:15px;">Select Your Semester</h2>
-
-  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; max-width:500px; margin:auto;">
-    <button type="button" onclick="selectSemester(1)">Semester 1</button>
-    <button type="button" onclick="selectSemester(2)">Semester 2</button>
-    <button type="button" onclick="selectSemester(3)">Semester 3</button>
-    <button type="button" onclick="selectSemester(4)">Semester 4</button>
   </div>
-      <div id="semesterContent"
-     style="max-width:700px; margin:20px auto 0; text-align:left;">
+
+  <!-- MAIN APPLICATION -->
+  <div id="mainApp" class="hidden">
+
+    <div class="student-bar">
+      <div class="student-bar-inner">
+        <span id="studentIdentityText">Student</span>
+        <button type="button" class="switch-student-btn" id="switchStudentBtn">Switch Student</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="nav-wrap">
+        <a href="#home" class="brand">StudyShelf</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#resource-types">Resource Types</a>
+          <a href="#semesters">Semesters</a>
+          <a href="#recently-added">Recently Added</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <button type="button" id="toggleAdminBtn">Admin</button>
+        </nav>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">Free Notes for School and College Students Across India</div>
+          <h1>Your Learning Resources, All in One Place</h1>
+          <p>Free notes, PDFs, previous-year questions, practical records, assignments and presentations, organised by subject.</p>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Find notes, PYQs, practicals..." aria-label="Search resources" />
+            <button type="button" id="searchBtn">Search</button>
+          </div>
+          <div class="hero-note">Instant public access. Browse by semester, course, or resource type below.</div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-media-card">
+            <span class="mini-tag">StudyShelf Library</span>
+            <h3>Notes, PYQs, Practicals &amp; More</h3>
+            <p style="font-size: 0.85rem; color: #556275; margin-top: 6px;">
+              Open and download verified study materials directly on your phone without creating a student account.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
-  <section id="home" class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-kicker">Free Notes for College Students</div>
-        <h1>Your Learning Resources, All in One Place</h1>
-        <p>Notes, previous-year questions, practical records, assignments, term paper and presentations, organised by subject.</p>
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="Find notes, PYQs, practicals..." aria-label="Search resources" />
-          <button type="button" id="searchBtn">Search</button>
-        </div>
-        <div class="hero-note">Instant public access. Browse by subject, class, semester, or resource type below.</div>
-      </div>
 
-      <div class="hero-media">
-        <div class="hero-media-card">
-          <span class="mini-tag">StudyShelf Library</span>
-          <h3>Notes, PYQs, Practicals &amp; More</h3>
-          <p style="font-size: 0.85rem; color: #556275; margin-top: 6px;">
-            Open and download verified study materials directly on your phone without creating a student account.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="resource-types" class="section-cream">
-    <div class="container">
-      <div class="section-head">
-        <h2>Browse by Resource Type</h2>
-        <p>Pick the format you need: notes to read, PDFs to print, papers to practise.</p>
-      </div>
-
-      <div class="type-grid" id="typeCards">
-  <button type="button" class="type-card" data-type="Notes">
-    <div class="accent-bar"></div>
-    <h3>Notes</h3>
-    <p>Clear chapter notes written for quick revision and concept clarity.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="PYQs">
-    <div class="accent-bar"></div>
-    <h3>PYQs</h3>
-    <p>Previous year question papers to practise under exam conditions.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="Practicals">
-    <div class="accent-bar"></div>
-    <h3>Practicals</h3>
-    <p>Lab practical records, observation tables and viva points.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="Assignment">
-    <div class="accent-bar"></div>
-    <h3>Assignment</h3>
-    <p>Completed assignment samples and model answers for reference.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="Term Paper/Presentation">
-    <div class="accent-bar"></div>
-    <h3>Term Paper/Presentation</h3>
-    <p>Slide decks for seminars, projects and class presentations.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="Syllabus">
-    <div class="accent-bar"></div>
-    <h3>Syllabus</h3>
-    <p>Course syllabi and academic curriculum resources.</p>
-  </button>
-
-  <button type="button" class="type-card" data-type="Books">
-    <div class="accent-bar"></div>
-    <h3>Books</h3>
-    <p>Useful academic books and reference materials for learning.</p>
-  </button>
-</div>
-    </div>
-  </section>
-
-  <section id="subjects" class="section-mint">
-    <div class="container">
-      <div class="section-head">
-        <h2>Browse by Subject</h2>
-        <p>Choose your subject, then filter by class, course, or semester below.</p>
-      </div>
-
-      <div class="subject-pills" id="subjectPills">
-  <button type="button" class="pill-btn" data-subject="Botany">Botany</button>
-  <button type="button" class="pill-btn" data-subject="Zoology">Zoology</button>
-  <button type="button" class="pill-btn" data-subject="Biochemistry">Biochemistry</button>
-  <button type="button" class="pill-btn" data-subject="Microbiology">Microbiology</button>
-  <button type="button" class="pill-btn" data-subject="Physics">Physics</button>
-  <button type="button" class="pill-btn" data-subject="Chemistry">Chemistry</button>
-  <button type="button" class="pill-btn" data-subject="Math">Math</button>
-  <button type="button" class="pill-btn" data-subject="Computational Science">Computational Science</button>
-  <button type="button" class="pill-btn" data-subject="Multidisciplinary">Multidisciplinary</button>
-</div>
-
-      <p class="sub-helper">
-  BS-MS in Biological Sciences · BTech-MTech in AI &amp; ML · BTech CST · BSc BEd · BA BEd · B.Pharma · BS-MS in Physical Sciences
-</p>
-  </section>
-
-  <section id="recently-added" class="section-cream">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="catalogHeading">Recently Added</h2>
-        <p id="catalogSubheading">Latest study resources uploaded to StudyShelf.</p>
-      </div>
-
-      <div class="filter-bar">
-        <select id="filterType" aria-label="Filter by resource type">
-  <option value="">All Resource Types</option>
-  <option value="Notes">Notes</option>
-  <option value="PYQs">PYQs</option>
-  <option value="Practicals">Practicals</option>
-  <option value="Assignment">Assignment</option>
-  <option value="Term Paper/Presentation">Term Paper/Presentation</option>
-  <option value="Syllabus">Syllabus</option>
-  <option value="Books">Books</option>
-</select>
-
-        <input type="text" id="filterSubject" placeholder="Subject (e.g. Physics)" aria-label="Filter by subject" />
-        <select id="filterClass" aria-label="Filter by class or course">
-  <option value="">All Courses</option>
-  <option value="BS-MS in Biological Sciences">BS-MS in Biological Sciences</option>
-  <option value="BTech-MTech in AI & ML">BTech-MTech in AI & ML</option>
-  <option value="BTech CST">BTech CST</option>
-  <option value="BSc BEd">BSc BEd</option>
-  <option value="BA BEd">BA BEd</option>
-  <option value="B.Pharma">B.Pharma</option>
-  <option value="BS-MS in Physical Sciences">BS-MS in Physical Sciences</option>
-        </select>
-        <input type="text" id="filterSemester" placeholder="Semester (e.g. Sem 1)" aria-label="Filter by semester" />
-        <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset</button>
-      </div>
-
-      <div id="resourcesContainer" class="resource-grid">
-        <div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>
-      </div>
-
-      <div id="adminPanel" class="admin-panel">
-        <h3 style="color: var(--navy);">Administrator Panel</h3>
-        <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
-          Sign in with your Supabase Admin email and password to upload, edit, or delete resources.
-        </p>
-
-        <div id="loginBox" class="admin-grid">
-          <input type="email" id="adminEmail" placeholder="Admin Email" />
-          <input type="password" id="adminPassword" placeholder="Admin Password" />
-          <button type="button" class="btn-open" id="loginBtn">Log In</button>
+    <section id="resource-types" class="section-cream">
+      <div class="container">
+        <div class="section-head">
+          <h2>Browse by Resource Type</h2>
+          <p>Pick the format you need: notes to read, PDFs to print, papers to practise.</p>
         </div>
 
-        <div id="uploadBox" style="display: none; margin-top: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-            <strong id="adminUserLabel" style="color: var(--teal-dark); font-size: 0.9rem;">Logged in</strong>
-            <button type="button" class="btn-secondary" id="logoutBtn">Log Out</button>
-          </div>
-
-          <form id="resourceForm" class="admin-grid">
-            <input type="hidden" id="editId" />
-            <input type="hidden" id="existingFileUrl" />
-            <input type="hidden" id="existingFilePath" />
-
-            <input type="text" id="resTitle" placeholder="Resource Title *" required />
-            <select id="resType" required>
-  <option value="">Select Resource Type *</option>
-  <option value="Notes">Notes</option>
-  <option value="PYQs">PYQs</option>
-  <option value="Practicals">Practicals</option>
-  <option value="Assignment">Assignment</option>
-  <option value="Term Paper/Presentation">Term Paper/Presentation</option>
-  <option value="Syllabus">Syllabus</option>
-  <option value="Books">Books</option>
-</select>
-
-            <select id="resSubject" required>
-  <option value="">Select Subject *</option>
-  <option value="Botany">Botany</option>
-  <option value="Zoology">Zoology</option>
-  <option value="Biochemistry">Biochemistry</option>
-  <option value="Microbiology">Microbiology</option>
-  <option value="Physics">Physics</option>
-  <option value="Chemistry">Chemistry</option>
-  <option value="Math">Math</option>
-  <option value="Computational Science">Computational Science</option>
-  <option value="Multidisciplinary">Multidisciplinary</option>
-</select>
-            <select id="resClassCourse" required>
-  <option value="">Select Class / Course *</option>
-  <option value="BS-MS in Biological Sciences">BS-MS in Biological Sciences</option>
-  <option value="BTech-MTech in AI & ML">BTech-MTech in AI & ML</option>
-  <option value="BTech CST">BTech CST</option>
-  <option value="BSc BEd">BSc BEd</option>
-  <option value="BA BEd">BA BEd</option>
-  <option value="B.Pharma">B.Pharma</option>
-  <option value="BS-MS in Physical Sciences">BS-MS in Physical Sciences</option>
-</select>
-            <input type="text" id="resSemester" placeholder="Semester (e.g. Semester 2)" />
-            <input type="file" id="resFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip" />
-            <textarea id="resDescription" rows="2" placeholder="Short description (optional)" style="grid-column: 1 / -1;"></textarea>
-
-            <div style="grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="submit" class="btn-open" id="saveResourceBtn">Upload Resource</button>
-              <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">Cancel Edit</button>
-            </div>
-          </form>
-        </div>
-
-        <div id="adminStatus" class="status-msg"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="share-resource" class="section-navy">
-    <div class="container">
-      <div class="section-head">
-        <h2>Share a resource with StudyShelf</h2>
-        <p>Students and educators help grow the shelf. Here is how submissions are reviewed.</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-line"></div>
-          <div class="step-num">Step 1</div>
-          <h3>Check it's yours to share</h3>
-          <p>Share clear notes, question papers, practicals, or study material permitted for student use.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-line"></div>
-          <div class="step-num">Step 2</div>
-          <h3>Name it clearly</h3>
-          <p>Include subject, topic, class/course, and type so students can find it quickly.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-line"></div>
-          <div class="step-num">Step 3</div>
-          <h3>Send it to the admin</h3>
-          <p>Reach out via the contact details below so the administrator can verify the file.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-line"></div>
-          <div class="step-num">Step 4</div>
-          <h3>Reviewed &amp; published</h3>
-          <p>Only the administrator uploads approved files so visitors never face unsafe uploads.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section-cream">
-    <div class="container">
-      <div class="about-grid">
-        <div>
-          <div class="section-head" style="margin-bottom: 12px;">
-            <h2>About StudyShelf</h2>
-          </div>
-          <p style="color: var(--text-muted); font-size: 0.94rem;">
-            StudyShelf is a free academic resource library built for school, college, and university students across India. Browse notes, PYQs, practicals, assignments, and presentations in a clean layout designed for phones first.
-          </p>
-
-          <div class="about-points">
-            <div class="about-point">
-              <strong>Free</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Open and download study resources without paying or signing up as a student.</p>
-            </div>
-            <div class="about-point">
-              <strong>By subject &amp; type</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Search by keyword or filter by subject, class/course, semester, and format.</p>
-            </div>
-            <div class="about-point">
-              <strong>Phone first</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Built for smooth reading and easy mobile management on Android screens.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="promise-box">
-          <h3>Our promise</h3>
-          <p style="font-size: 0.9rem; color: var(--text-dark);">
-            Every resource opens from its own direct file link with clear details before you download it. Browse by subject, class, semester, or type, and tap Open Resource or Download whenever you need it.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section-navy">
-    <div class="container">
-      <div class="section-head">
-        <h2>Contact</h2>
-        <p>Questions, corrections, or a resource to share? Get in touch.</p>
-      </div>
-
-      <div class="contact-item">
-        <div class="contact-label">Email</div>
-        <div>manas.cupb@gmail.com</div>
-      </div>
-      <div class="contact-item">
-  <div class="contact-label">Instagram | Manas Maurya</div>
-  <div>
-    <a href="https://www.instagram.com/areemauryaji?evlk=MWV1OWl1YXI0MDB4bw=="
-       target="_blank"
-       rel="noopener noreferrer"
-       style="color: inherit; text-decoration: none;">
-      @areemauryaji 
-    </a>
-  </div>
-</div>
-
-<div class="contact-item">
-  <div class="contact-label">LinkedIn | Manas Maurya</div>
-  <div>
-    <a href="https://www.linkedin.com/in/manas-maurya-391939382"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="color: inherit; text-decoration: none;">
-      View LinkedIn Profile
-    </a>
-  </div>
-</div>
-      <div class="contact-item">
-        <div class="contact-label">Location</div>
-        <div>Mau,India</div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <strong style="color: var(--white);">StudyShelf</strong><br />
-        <span>Free academic resources for college students.</span>
-      </div>
-      <div>
-        <a href="#resource-types" style="color: rgba(255,255,255,0.8); margin-right: 14px; text-decoration: none;">Browse</a>
-        <a href="#contact" style="color: rgba(255,255,255,0.8); text-decoration: none;">Contact</a>
-      </div>
-    </div>
-  </footer>
-  </div>
-  <script>
-    const adminPanel = document.getElementById("adminPanel");
-    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
-
-    if (toggleAdminBtn && adminPanel) {
-      toggleAdminBtn.addEventListener("click", function () {
-        adminPanel.classList.toggle("open");
-        adminPanel.scrollIntoView({ behavior: "smooth" });
-      });
-    }
-
-    const SUPABASE_URL = "https://zmgtpnuaawvrrrhmvmoa.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Et7MxuCjYtXIoMEI1gx6OQ_vWfDg3OH";
-
-    const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
-    const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx", "ppt", "pptx", "txt", "zip"];
-
-    const resourcesContainer = document.getElementById("resourcesContainer");
-    const searchInput = document.getElementById("searchInput");
-    const filterType = document.getElementById("filterType");
-    const filterSubject = document.getElementById("filterSubject");
-    const filterClass = document.getElementById("filterClass");
-    const filterSemester = document.getElementById("filterSemester");
-    const loginBox = document.getElementById("loginBox");
-    const uploadBox = document.getElementById("uploadBox");
-    const adminStatus = document.getElementById("adminStatus");
-
-    let db = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === "function") {
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      }
-    } catch (e) {
-      db = null;
-    }
-
-    let allResources = [];
-    let currentUser = null;
-    let activeSubject = "";
-    let activeType = "";
-
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text || "";
-      return div.innerHTML;
-    }
-
-    function formatDate(isoString) {
-      if (!isoString) return "";
-      const d = new Date(isoString);
-      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    }
-
-    async function loadResources() {
-      if (!db) {
-        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
-        return;
-      }
-
-      try {
-        const { data, error } = await db
-          .from("resources")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          resourcesContainer.innerHTML = `<div class="empty-state">No resources uploaded yet. (${escapeHtml(error.message)})</div>`;
-          return;
-        }
-
-        allResources = data || [];
-        renderResources();
-      } catch (err) {
-        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
-      }
-    }
-
-    function renderResources() {
-      const query = searchInput.value.trim().toLowerCase();
-      const typeVal = (filterType.value || activeType).toLowerCase();
-      const subjVal = (filterSubject.value || activeSubject).trim().toLowerCase();
-      const classVal = filterClass.value.trim().toLowerCase();
-      const semVal = filterSemester.value.trim().toLowerCase();
-
-      const filtered = allResources.filter((item) => {
-        const hay = `${item.title} ${item.description} ${item.subject} ${item.class_course} ${item.semester} ${item.resource_type}`.toLowerCase();
-        const matchesQuery = !query || hay.includes(query);
-        const matchesType = !typeVal || (item.resource_type || "").toLowerCase() === typeVal;
-        const matchesSubj = !subjVal || (item.subject || "").toLowerCase().includes(subjVal);
-        const matchesClass = !classVal || (item.class_course || "").toLowerCase().includes(classVal);
-        const matchesSem = !semVal || (item.semester || "").toLowerCase().includes(semVal);
-        return matchesQuery && matchesType && matchesSubj && matchesClass && matchesSem;
-      });
-
-      const hasFilters = Boolean(query || typeVal || subjVal || classVal || semVal);
-      document.getElementById("catalogHeading").textContent = hasFilters ? "Matching Resources" : "Recently Added";
-      document.getElementById("catalogSubheading").textContent = hasFilters
-        ? `Showing ${filtered.length} resource(s) matching your selection.`
-        : "Latest study resources uploaded to StudyShelf.";
-
-      if (filtered.length === 0) {
-        resourcesContainer.innerHTML = '<div class="empty-state">No resources uploaded yet. Tap Admin above to sign in and upload your first file.</div>';
-        return;
-      }
-
-      resourcesContainer.innerHTML = filtered.map((item) => {
-        const safeUrl = escapeHtml(item.file_url);
-        const safeTitle = escapeHtml(item.title);
-        const safeType = escapeHtml(item.resource_type);
-        const safeSubject = escapeHtml(item.subject);
-        const safeClass = escapeHtml(item.class_course || "General");
-        const safeSem = escapeHtml(item.semester || "All Semesters");
-        const safeFileType = escapeHtml(item.file_type || "PDF");
-        const safeDesc = escapeHtml(item.description || "");
-        const dateLabel = escapeHtml(formatDate(item.created_at));
-
-        const adminButtons = currentUser ? `
-          <div class="admin-card-actions">
-            <button type="button" class="btn-edit" onclick="startEdit('${escapeHtml(item.id)}')">Edit</button>
-            <button type="button" class="btn-delete" onclick="deleteResource('${escapeHtml(item.id)}', '${escapeHtml(item.file_path || "")}')">Delete</button>
-          </div>
-        ` : "";
-
-        return `
-          <article class="res-card">
-            <div>
-              <span class="badge">${safeType}</span>
-              <h3 class="res-title">${safeTitle}</h3>
-              ${safeDesc ? `<p class="res-desc">${safeDesc}</p>` : ""}
-              <div class="res-meta">
-                <div><strong>Subject:</strong> ${safeSubject}</div>
-                <div><strong>Class / Course:</strong> ${safeClass} · <strong>Semester:</strong> ${safeSem}</div>
-                <div><strong>Format:</strong> ${safeFileType}${dateLabel ? ` · <strong>Added:</strong> ${dateLabel}` : ""}</div>
-              </div>
-            </div>
-
-            <div>
-              <div class="card-actions">
-                <a class="btn-open" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open Resource</a>
-                <a class="btn-dl" href="${safeUrl}" download>Download</a>
-              </div>
-              ${adminButtons}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("searchBtn").addEventListener("click", () => {
-      renderResources();
-      document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
-    });
-    searchInput.addEventListener("input", renderResources);
-    filterType.addEventListener("change", () => {
-      activeType = filterType.value;
-      highlightTypeCard(activeType);
-      renderResources();
-    });
-    filterSubject.addEventListener("input", () => {
-      activeSubject = "";
-      highlightSubjectPill("");
-      renderResources();
-    });
-    filterClass.addEventListener("input", renderResources);
-    filterSemester.addEventListener("input", renderResources);
-
-    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-      searchInput.value = "";
-      filterType.value = "";
-      filterSubject.value = "";
-      filterClass.value = "";
-      filterSemester.value = "";
-      activeType = "";
-      activeSubject = "";
-      highlightTypeCard("");
-      highlightSubjectPill("");
-      renderResources();
-    });
-
-    function highlightTypeCard(typeName) {
-      document.querySelectorAll(".type-card").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.type === typeName);
-      });
-    }
-
-    function highlightSubjectPill(subjName) {
-      document.querySelectorAll(".pill-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.subject === subjName);
-      });
-    }
-
-    document.querySelectorAll(".type-card").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const chosen = btn.dataset.type;
-        activeType = activeType === chosen ? "" : chosen;
-        filterType.value = activeType;
-        highlightTypeCard(activeType);
-        renderResources();
-        document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    document.querySelectorAll(".pill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const chosen = btn.dataset.subject;
-        activeSubject = activeSubject === chosen ? "" : chosen;
-        filterSubject.value = activeSubject;
-        highlightSubjectPill(activeSubject);
-        renderResources();
-        document.getElementById("recently-added").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      if (!db) {
-        adminStatus.textContent = "Supabase client not initialized.";
-        return;
-      }
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      adminStatus.textContent = "Signing in...";
-
-      const { data, error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        adminStatus.textContent = `Login failed: ${error.message}`;
-        return;
-      }
-      currentUser = data.user;
-      syncAuthUI();
-      adminStatus.textContent = "Signed in as administrator.";
-      renderResources();
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (db) await db.auth.signOut();
-      currentUser = null;
-      syncAuthUI();
-      adminStatus.textContent = "Signed out.";
-      renderResources();
-    });
-
-    function syncAuthUI() {
-      if (currentUser) {
-        loginBox.style.display = "none";
-        uploadBox.style.display = "block";
-        document.getElementById("adminUserLabel").textContent = `Admin: ${currentUser.email}`;
-      } else {
-        loginBox.style.display = "grid";
-        uploadBox.style.display = "none";
-      }
-    }
-
-    function resetForm() {
-      document.getElementById("resourceForm").reset();
-      document.getElementById("editId").value = "";
-      document.getElementById("existingFileUrl").value = "";
-      document.getElementById("existingFilePath").value = "";
-      document.getElementById("saveResourceBtn").textContent = "Upload Resource";
-      document.getElementById("cancelEditBtn").style.display = "none";
-    }
-
-    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
-
-    document.getElementById("resourceForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser || !db) {
-        adminStatus.textContent = "Please log in first.";
-        return;
-      }
-
-      const editId = document.getElementById("editId").value;
-      const title = document.getElementById("resTitle").value.trim();
-      const resourceType = document.getElementById("resType").value;
-      const subject = document.getElementById("resSubject").value.trim();
-      const classCourse = document.getElementById("resClassCourse").value.trim();
-      const semester = document.getElementById("resSemester").value.trim();
-      const description = document.getElementById("resDescription").value.trim();
-      const fileInput = document.getElementById("resFile");
-      const file = fileInput.files[0];
-
-      let fileUrl = document.getElementById("existingFileUrl").value;
-      let filePath = document.getElementById("existingFilePath").value;
-      let fileType = fileUrl ? (fileUrl.split(".").pop().split("?")[0] || "FILE").toUpperCase() : "PDF";
-
-      if (file) {
-        const ext = (file.name.split(".").pop() || "").toLowerCase();
-        if (!ALLOWED_EXTENSIONS.includes(ext)) {
-          adminStatus.textContent = "Unsupported file type. Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT, ZIP.";
-          return;
-        }
-        if (file.size > MAX_FILE_SIZE_BYTES) {
-          adminStatus.textContent = "File too large. Maximum allowed size is 25 MB.";
-          return;
-        }
-
-        adminStatus.textContent = "Uploading file...";
-        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        filePath = `${Date.now()}_${cleanName}`;
-        fileType = ext.toUpperCase();
-
-        const { error: uploadError } = await db.storage
-          .from("study-resources")
-          .upload(filePath, file, { upsert: false });
-
-        if (uploadError) {
-          adminStatus.textContent = `Upload failed: ${uploadError.message}`;
-          return;
-        }
-
-        const { data: pubData } = db.storage
-          .from("study-resources")
-          .getPublicUrl(filePath);
-
-        fileUrl = pubData.publicUrl;
-      } else if (!editId) {
-        adminStatus.textContent = "Please choose a file to upload.";
-        return;
-      }
-
-      const payload = {
-        title,
-        description,
-        class_course: classCourse,
-        subject,
-        semester,
-        resource_type: resourceType,
-        file_url: fileUrl,
-        file_path: filePath,
-        file_type: fileType
-      };
-
-      if (editId) {
-        const { error } = await db.from("resources").update(payload).eq("id", editId);
-        if (error) {
-          adminStatus.textContent = `Update failed: ${error.message}`;
-          return;
-        }
-        adminStatus.textContent = "Resource updated!";
-      } else {
-        const { error } = await db.from("resources").insert([payload]);
-        if (error) {
-          adminStatus.textContent = `Save failed: ${error.message}`;
-          return;
-        }
-        adminStatus.textContent = "Resource published live!";
-      }
-
-      resetForm();
-      await loadResources();
-    });
-
-    window.startEdit = function(id) {
-      const item = allResources.find((r) => r.id === id);
-      if (!item) return;
-      document.getElementById("editId").value = item.id;
-      document.getElementById("resTitle").value = item.title;
-      document.getElementById("resType").value = item.resource_type;
-      document.getElementById("resSubject").value = item.subject;
-      document.getElementById("resClassCourse").value = item.class_course || "";
-      document.getElementById("resSemester").value = item.semester || "";
-      document.getElementById("resDescription").value = item.description || "";
-      document.getElementById("existingFileUrl").value = item.file_url || "";
-      document.getElementById("existingFilePath").value = item.file_path || "";
-      document.getElementById("saveResourceBtn").textContent = "Save Changes";
-      document.getElementById("cancelEditBtn").style.display = "inline-block";
-      adminPanel.classList.add("open");
-      adminPanel.scrollIntoView({ behavior: "smooth" });
-    };
-
-    window.deleteResource = async function(id, filePath) {
-      if (!currentUser || !db) return;
-      adminStatus.textContent = "Deleting resource...";
-
-      if (filePath) {
-        await db.storage.from("study-resources").remove([filePath]);
-      }
-
-      const { error } = await db.from("resources").delete().eq("id", id);
-      if (error) {
-        adminStatus.textContent = `Delete failed: ${error.message}`;
-        return;
-      }
-
-      adminStatus.textContent = "Resource deleted.";
-      await loadResources();
-    };
-
-    (async function init() {
-      syncAuthUI();
-      if (db) {
-        try {
-          const { data } = await db.auth.getSession();
-          currentUser = data && data.session ? data.session.user : null;
-          syncAuthUI();
-        } catch (err) {
-          currentUser = null;
-        }
-      }
-      await loadResources();
-    })();
-        // Student Login
-    document.getElementById("studentContinueBtn").addEventListener("click", function () {
-      // Semester Selection
-function selectSemester(sem) {
-  const semesterContent = document.getElementById("semesterContent");
-
-  const semesterSubjects = {
-    1: [
-      "Plant Systematics-1",
-      "Introduction to Microbiology",
-      "Fundamentals of Biomolecules and Bioenergetics",
-      "English Communication-1",
-      "Introduction to Computer Applications"
-    ],
-    2: [
-      "Plant Systematics-2",
-      "Diversity of Non-Chordates",
-      "Evolutionary and Developmental Biology",
-      "English Communication-2",
-      "Vedic Mathematics and Data Science"
-    ],
-    3: [
-      "Plant Anatomy and Embryology",
-      "Ecology and Biodiversity",
-      "Diversity of Chordates",
-      "Hindi Vyakaran",
-      "Stress Management"
-    ],
-    4: [
-      "Comparative Anatomy of Vertebrates",
-      "Animal Physiology",
-      "Biostatistics",
-      "Zoology Lab-4",
-      "Zoology Lab-5"
-    ]
-  };
-
-  const subjects = semesterSubjects[sem];
-
-  semesterContent.innerHTML =
-    "<h3 style='color:#13294B;'>Semester " + sem + " Subjects</h3>" +
-    "<ul>" +
-    subjects.map(subject => "<li style='padding:7px 0;'>" + subject + "</li>").join("") +
-    "</ul>";
-}
-      const name = document.getElementById("studentName").value.trim();
-      const regNo = document.getElementById("studentRegNo").value.trim();
-      const message = document.getElementById("studentLoginMessage");
-
-      if (!name || !regNo) {
-        message.textContent = "Please enter your name and registration number.";
-        return;
-      }
-
-      const validRegNo = /^\d{2}BSMSBT\d{2}$/i;
-
-      if (!validRegNo.test(regNo)) {
-        message.textContent = "Please enter registration number in format 25BSMSBT05.";
-        return;
-      }
-
-      document.getElementById("studentLogin").style.display = "none";
-      document.getElementById("studentWelcome").textContent = "Welcome, " + name + "!";
-document.getElementById("studentWelcomeReg").textContent = " | " + regNo.toUpperCase();
-      
-      document.getElementById("studentPortal").style.display = "block";
-document.getElementById("studentPortal").style.visibility = "visible";
-document.getElementById("studentPortal").style.opacity = "1";
-document.getElementById("studentLogin").style.display = "none";
-window.scrollTo(0, 0);
-      document.getElementById("studentPortal").style.display = "block";
-    });
-  </script>
-</body>
-</html>
+        <div class="type-grid" id="typeCards">
+          <button type="button" class="type-card" data-type="Notes">
+            <div class="accent-bar"></div>
+            <h3>Notes</h3>
+            <p>Clear chapter notes written for quick revision and concept clarity.</p>
+          </button>
+          <button type="button" class="type-card" data-type="PDFs">
+            <div class="
