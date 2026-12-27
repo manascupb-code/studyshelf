@@ -1116,7 +1116,7 @@
       </div>
     </div>
   </footer>
-
+  </div>
   <script>
     const adminPanel = document.getElementById("adminPanel");
     const toggleAdminBtn = document.getElementById("toggleAdminBtn");
@@ -1517,6 +1517,27 @@
       }
       await loadResources();
     })();
+        // Student Login
+    document.getElementById("studentContinueBtn").addEventListener("click", function () {
+      const name = document.getElementById("studentName").value.trim();
+      const regNo = document.getElementById("studentRegNo").value.trim();
+      const message = document.getElementById("studentLoginMessage");
+
+      if (!name || !regNo) {
+        message.textContent = "Please enter your name and registration number.";
+        return;
+      }
+
+      const validRegNo = /^\d{2}BSMSBT\d{2}$/i;
+
+      if (!validRegNo.test(regNo)) {
+        message.textContent = "Please enter registration number in format 25BSMSBT05.";
+        return;
+      }
+
+      document.getElementById("studentLogin").style.display = "none";
+      document.getElementById("studentPortal").style.display = "block";
+    });
   </script>
 </body>
 </html>
