@@ -626,9 +626,141 @@
       color: var(--text-muted);
       border: 1px solid var(--border);
     }
-  </style>
+ 
+    /* Student Login */
+    .student-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background: var(--cream);
+    }
+
+    .student-login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      padding: 28px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(19, 41, 75, 0.08);
+    }
+
+    .student-login-card h2 {
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .student-login-card .login-subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    .student-login-card label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 13px 0 6px;
+      color: var(--text-dark);
+    }
+
+    .student-login-card input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      background: var(--white);
+    }
+
+    .student-login-card input:focus {
+      border-color: var(--teal);
+    }
+
+    .student-login-card .fixed-field {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .student-login-card button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: var(--teal);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .student-login-card button:hover {
+      background: var(--teal-dark);
+    }
+
+    #studentPortal {
+      display: none;
+    }
+ </style>
 </head>
 <body>
+
+  <section id="studentLogin" class="student-login">
+    <div class="student-login-card">
+
+      <h2>StudyShelf</h2>
+      <p class="login-subtitle">Student Academic Portal</p>
+
+      <label>University</label>
+      <div class="fixed-field">
+        Central University of Punjab
+      </div>
+
+      <label>Programme</label>
+      <div class="fixed-field">
+        BS-MS in Biological Sciences
+      </div>
+
+      <label for="studentName">Student Name</label>
+      <input
+        type="text"
+        id="studentName"
+        placeholder="Enter your full name"
+        required
+      />
+
+      <label for="studentRegNo">University Registration Number</label>
+      <input
+        type="text"
+        id="studentRegNo"
+        placeholder="e.g. 25BSMSBT05"
+        required
+        maxlength="10"
+        style="text-transform: uppercase;"
+      />
+
+      <button type="button" id="studentContinueBtn">
+        Continue to Dashboard
+      </button>
+
+      <p id="studentLoginMessage"
+         style="color:#B42318; font-size:0.82rem; margin-top:10px;">
+      </p>
+
+    </div>
+  </section>
+
+  <div id="studentPortal">
 
   <header>
     <div class="nav-wrap">
